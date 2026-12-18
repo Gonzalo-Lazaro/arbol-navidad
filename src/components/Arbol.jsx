@@ -1,54 +1,33 @@
-// Las 5 ramas del árbol. V = hoja, L = luz, T = tronco, . = vacío
+// 1 = bloque con luz, 0 = bloque sin luz
 const arbol = [
-  // Rama 1
-  [
-    ".......L.......",
-    "......VVV......",
-    ".....VVVVV.....",
-  ],
-  // Rama 2
-  [
-    "......VLV......",
-    ".....VVVVV.....",
-    "....LVVVVVL....",
-  ],
-  // Rama 3
-  [
-    ".....VVVVV.....",
-    "....VVLVVVV....",
-    "...LVVVVVVVL...",
-  ],
-  // Rama 4
-  [
-    "....VVVVVVV....",
-    "...VVVVVLVVV...",
-    "..LVVVVVVVVVL..",
-  ],
-  // Rama 5 y tronco
-  [
-    "...VVVLVVVVV...",
-    "..VVVVVVVVLVV..",
-    ".LVVVVVVVVVVVL.",
-    "......TTT......",
-  ],
+  [1],                // punta
+  [1, 0],             // rama 1
+  [0, 1, 0],          // rama 2
+  [0, 1, 0, 1],       // rama 3
+  [0, 1, 0, 1, 0],    // rama 4
+  [1, 0, 1, 0, 1, 0], // rama 5
 ];
 
+const tronco = [[0, 0], [0, 0], [0, 0], [0, 0]];
+const base = [[0, 0, 0, 0], [0, 0, 0, 0]];
+
 export default function Arbol({ encendido }) {
-  const colores = {
-    V: "#146b2e",
-    L: encendido ? "#ffff00" : "#00ff00",
-    T: "#7a4a21",
-  };
+  const pintar = (filas, clase) =>
+    filas.map((fila, i) => (
+      <div key={clase + i} className="fila">
+        {fila.map((luz, j) => (
+          <div key={j} className={`bloque ${clase}`}>
+            {luz === 1 && <span className={encendido ? "luz encendida" : "luz"} />}
+          </div>
+        ))}
+      </div>
+    ));
 
   return (
     <div className="panel-arbol">
-      {arbol.map((rama, i) => (
-        <div key={i} className="rama">
-          {rama.join("").split("").map((letra, j) => (
-            <div key={j} style={{ backgroundColor: colores[letra] }} />
-          ))}
-        </div>
-      ))}
+      {pintar(arbol, "hoja")}
+      {pintar(tronco, "tronco")}
+      {pintar(base, "base")}
     </div>
   );
 }

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap");
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -13,15 +15,16 @@ body {
   height: 200px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  background: white;
+  background: #f8f9fa;
   border: 1px solid #555;
 }
 
 .barra {
   box-sizing: border-box;
   width: 100%;
-  height: 20px;
+  height: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -42,23 +45,65 @@ body {
   margin: 0;
   height: 22px;
   line-height: 22px;
-  font-size: 13px;
-  font-weight: bold;
+  font: 700 17px/22px "Mountains of Christmas", cursive;
+  color: #e03131;
 }
 
 .panel-arbol {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
 }
 
-.rama {
+.fila {
+  display: flex;
+  gap: 1px;
+}
+
+.bloque {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid;
+  border-radius: 2px;
   display: grid;
-  grid-template-columns: repeat(15, 8px);
-  grid-auto-rows: 8px;
+  place-items: center;
+}
+
+.hoja {
+  background: #b2f2bb;
+  border-color: #2f9e44;
+}
+
+.tronco {
+  background: #eaddd7;
+  border-color: #846358;
+}
+
+.base {
+  background: #1e1e1e;
+  border-color: #000;
+}
+
+.luz {
+  width: 4px;
+  height: 4px;
+  background: #2f9e44; /* apagada: verde */
+}
+
+.encendida {
+  background: #ffd43b; /* encendida: amarillo */
 }
 
 .boton {
-  width: 100%;
-  height: 28px;
+  width: 150px;
+  height: 22px;
+  margin-bottom: 2px;
+  background: #ffec99;
+  color: #2f9e44;
+  border: 2px solid #2f9e44;
+  border-radius: 5px;
   font-weight: bold;
   cursor: pointer;
 }
